@@ -24,6 +24,7 @@ export default [
       route("/", "routes/admin/_index.tsx"),
       route("/users", "routes/admin/users.tsx"),
       route("/kitchen-sink", "routes/admin/kitchen-sink.tsx"),
+      route("/recipes", "routes/admin/recipes.tsx"),
     ]),
   ]),
 ] satisfies RouteConfig;

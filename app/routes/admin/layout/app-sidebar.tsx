@@ -2,6 +2,7 @@ import * as React from "react"
 import {
   IconCamera,
   IconChartBar,
+  IconChefHat,
   IconDashboard,
   IconDatabase,
   IconFileAi,
@@ -48,6 +49,11 @@ const data = {
       title: "Users",
       url: "/admin/users",
       icon: IconUsers,
+    },
+    {
+      title: "Recipes",
+      url: "/admin/recipes",
+      icon: IconChefHat,
     },
     {
       title: "Kitchen Sink",

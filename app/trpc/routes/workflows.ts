@@ -1,12 +1,12 @@
 import { z } from "zod";
-import { createTRPCRouter, adminProcedure } from "..";
+import { createTRPCRouter, publicProcedure } from "..";
 
 export const workflowsRouter = createTRPCRouter({
   /**
    * Scrape a recipe from an AllRecipes URL.
    * Creates a new ScraperWorkflow instance.
    */
-  scrapeRecipe: adminProcedure
+  scrapeRecipe: publicProcedure
     .input(
       z.object({
         url: z.string().url(),
@@ -27,7 +27,7 @@ export const workflowsRouter = createTRPCRouter({
    * Run the LLM pipeline on a scraped recipe.
    * Creates a new PipelineWorkflow instance.
    */
-  runPipeline: adminProcedure
+  runPipeline: publicProcedure
     .input(
       z.object({
         recipeId: z.string(),
@@ -51,7 +51,7 @@ export const workflowsRouter = createTRPCRouter({
   /**
    * Get the status of a workflow instance.
    */
-  getWorkflowStatus: adminProcedure
+  getWorkflowStatus: publicProcedure
     .input(
       z.object({
         workflowType: z.enum(["scraper", "pipeline", "example"]),
@@ -82,7 +82,7 @@ export const workflowsRouter = createTRPCRouter({
   /**
    * List recent workflow instances.
    */
-  listWorkflows: adminProcedure
+  listWorkflows: publicProcedure
     .input(
       z.object({
         workflowType: z.enum(["scraper", "pipeline", "example"]),

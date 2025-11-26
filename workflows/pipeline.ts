@@ -6,6 +6,7 @@ import {
 import { drizzle } from "drizzle-orm/d1";
 import { eq } from "drizzle-orm";
 import { recipe, review, enhancedRecipe } from "../app/db/schema";
+import { z } from "zod";
 import { ModificationObjectSchema } from "../app/models/recipe";
 import type {
   ModificationObject,
@@ -70,7 +71,7 @@ export class PipelineWorkflow extends WorkflowEntrypoint<
       const reviewsResult = await db
         .select()
         .from(review)
-        .where(eq(review.recipeId, recipeId));
+        .where(eq(review.recipeId, recipeId), eq(review.hasModification, true));
 
       return {
         recipe: recipeResult[0],
@@ -116,15 +117,26 @@ export class PipelineWorkflow extends WorkflowEntrypoint<
 
         const prompt = buildExtractionPrompt(selectedReview.text, recipeData);
 
-        const response = await this.env.AI.run(
-          "@cf/meta/llama-3.1-8b-instruct",
-          {
-            messages: [{ role: "user", content: prompt }],
-            max_tokens: 1000,
-          }
-        );
+        const jsonSchema = z.toJSONSchema(ModificationObjectSchema);
 
-        // Extract response text
+        let response;
+        try {
+          response = await this.env.AI.run("@cf/meta/llama-4-scout-17b-16e-instruct", 
+            {
+              messages: [{ role: "user", content: prompt }],
+              max_tokens: 1000,
+              response_format: {
+                type: "json_schema",
+                json_schema: jsonSchema,
+              },
+            }
+          );
+          console.log("AI response:", response);
+        } catch (aiError) {
+          console.error("AI call failed:", aiError);
+          throw new Error(`AI call failed: ${aiError instanceof Error ? aiError.message : String(aiError)}`);
+        }
+
         const responseText =
           typeof response === "string"
             ? response
@@ -134,21 +146,13 @@ export class PipelineWorkflow extends WorkflowEntrypoint<
           throw new Error("Empty response from AI");
         }
 
-        // Try to parse JSON from response (handle potential markdown wrapping)
-        let jsonStr = responseText.trim();
-        if (jsonStr.startsWith("```json")) {
-          jsonStr = jsonStr.slice(7);
+        try {
+          const parsed = JSON.parse(responseText);
+          return ModificationObjectSchema.parse(parsed);
+        } catch (parseError) {
+          console.error("Failed to parse AI response:", responseText.substring(0, 200));
+          throw new Error(`Failed to parse AI response: ${parseError instanceof Error ? parseError.message : String(parseError)}`);
         }
-        if (jsonStr.startsWith("```")) {
-          jsonStr = jsonStr.slice(3);
-        }
-        if (jsonStr.endsWith("```")) {
-          jsonStr = jsonStr.slice(0, -3);
-        }
-        jsonStr = jsonStr.trim();
-
-        const parsed = JSON.parse(jsonStr);
-        return ModificationObjectSchema.parse(parsed);
       }
     );
 
