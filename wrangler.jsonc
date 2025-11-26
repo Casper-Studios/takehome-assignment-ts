@@ -39,9 +39,6 @@
       "class_name": "PipelineWorkflow"
     }
   ],
-  "ai": {
-    "binding": "AI"
-  },
   "observability": {
     "logs": {
       "enabled": true,
