@@ -11,7 +11,6 @@ import { createAuth, type Auth } from "@/auth/server";
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 import { z, ZodError } from "zod/v4";
-import type { ExampleWorkflowRequestPayload } from "workflows/example";
 import type { ScraperWorkflowPayload } from "workflows/scraper";
 import type { PipelineWorkflowPayload } from "workflows/pipeline";
 
@@ -52,7 +51,6 @@ export const createTRPCContext = async (opts: {
       : null,
     db,
     workflows: {
-      ExampleWorkflow: opts.cfContext.EXAMPLE_WORKFLOW,
       ScraperWorkflow: opts.cfContext.SCRAPER_WORKFLOW,
       PipelineWorkflow: opts.cfContext.PIPELINE_WORKFLOW,
     },

@@ -21,7 +21,6 @@ const requestHandler = createRequestHandler(
   import.meta.env.MODE
 );
 
-export { ExampleWorkflow } from "../workflows/example";
 export { ScraperWorkflow } from "../workflows/scraper";
 export { PipelineWorkflow } from "../workflows/pipeline";
 

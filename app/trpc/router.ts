@@ -23,19 +23,7 @@ const userRouter = createTRPCRouter({
         });
       }
       return ctx.db.delete(user).where(eq(user.id, input));
-    }),
-  createWorkflow: protectedProcedure
-    .input(
-      z.object({
-        email: z.string(),
-        metadata: z.record(z.string(), z.any()),
-      })
-    )
-    .mutation(async ({ ctx, input }) => {
-      return await ctx.workflows.ExampleWorkflow.create({
-        params: input,
-      });
-    }),
+    })
 });
 
 export const appRouter = createTRPCRouter({

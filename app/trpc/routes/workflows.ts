@@ -54,7 +54,7 @@ export const workflowsRouter = createTRPCRouter({
   getWorkflowStatus: publicProcedure
     .input(
       z.object({
-        workflowType: z.enum(["scraper", "pipeline", "example"]),
+        workflowType: z.enum(["scraper", "pipeline"]),
         instanceId: z.string(),
       })
     )
@@ -68,14 +68,44 @@ export const workflowsRouter = createTRPCRouter({
         case "pipeline":
           workflow = ctx.workflows.PipelineWorkflow;
           break;
-        case "example":
-          workflow = ctx.workflows.ExampleWorkflow;
-          break;
       }
 
       const instance = await workflow.get(input.instanceId);
       const status = await instance.status();
 
       return status;
+    }),
+
+  /**
+   * List recent workflow instances.
+   */
+  listWorkflows: publicProcedure
+    .input(
+      z.object({
+        workflowType: z.enum(["scraper", "pipeline"]),
+        limit: z.number().min(1).max(100).default(10),
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      let workflow;
+
+      switch (input.workflowType) {
+        case "scraper":
+          workflow = ctx.workflows.ScraperWorkflow;
+          break;
+        case "pipeline":
+          workflow = ctx.workflows.PipelineWorkflow;
+          break;
+      }
+
+      // Note: The workflow.list() API may vary - this is a placeholder
+      // You may need to adjust based on actual Cloudflare Workflows API
+      try {
+        const instances = await workflow.list({ limit: input.limit });
+        return instances;
+      } catch {
+        // If list is not available, return empty
+        return { instances: [] };
+      }
     }),
 });

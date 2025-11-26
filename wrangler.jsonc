@@ -29,11 +29,6 @@
   ],
   "workflows": [
     {
-      "binding": "EXAMPLE_WORKFLOW",
-      "name": "takehome-assignment-ts-example-workflow",
-      "class_name": "ExampleWorkflow"
-    },
-    {
       "binding": "SCRAPER_WORKFLOW",
       "name": "takehome-assignment-ts-scraper-workflow",
       "class_name": "ScraperWorkflow"
