@@ -6,8 +6,8 @@ export const ModificationEditSchema = z.object({
   target: z.enum(["ingredients", "instructions"]),
   operation: z.enum(["replace", "add_after", "remove"]),
   find: z.string(),
-  replace: z.string().optional(),
-  add: z.string().optional(),
+  replace: z.string().optional().nullable(),
+  add: z.string().optional().nullable(),
 });
 
 export const ModificationObjectSchema = z.object({

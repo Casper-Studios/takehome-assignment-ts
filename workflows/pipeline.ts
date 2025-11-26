@@ -20,6 +20,8 @@ import {
   validateModificationSafety,
 } from "../app/lib/recipe-modifier";
 import { generateId } from "../app/lib/scraper-utils";
+import OpenAI from "openai";
+import { zodResponseFormat } from "openai/helpers/zod";
 
 export interface PipelineWorkflowPayload {
   recipeId: string;
@@ -32,7 +34,7 @@ export interface PipelineWorkflowPayload {
  * This workflow:
  * 1. Loads recipe and reviews from D1
  * 2. Selects a review with modification patterns
- * 3. Extracts structured modification using Cloudflare AI
+ * 3. Extracts structured modification using OpenAI SDK with structured outputs
  * 4. Validates modification safety
  * 5. Applies modification with fuzzy matching
  * 6. Generates enhanced recipe with attribution
@@ -40,7 +42,7 @@ export interface PipelineWorkflowPayload {
  *
  * Available env bindings:
  * - this.env.DATABASE (D1)
- * - this.env.AI (Cloudflare AI)
+ * - this.env.OPENAI_API_KEY (OpenAI API Key)
  */
 export class PipelineWorkflow extends WorkflowEntrypoint<
   Env,
@@ -121,8 +123,8 @@ export class PipelineWorkflow extends WorkflowEntrypoint<
       selectedReview.text.substring(0, 100) + "..."
     );
 
-    // Step 3: Extract modification using Cloudflare AI
-    console.log("[Step 3/7] Extracting modification using Cloudflare AI...");
+    // Step 3: Extract modification using OpenAI SDK with structured outputs
+    console.log("[Step 3/7] Extracting modification using OpenAI SDK...");
     const modification = await step.do(
       "extract-modification",
       {
@@ -142,22 +144,37 @@ export class PipelineWorkflow extends WorkflowEntrypoint<
         const prompt = buildExtractionPrompt(selectedReview.text, recipeData);
         console.log("[Step 3/7] Prompt length:", prompt.length, "characters");
 
-        console.log(
-          "[Step 3/7] Calling Cloudflare AI (@cf/meta/llama-4-scout-17b-16e-instruct)..."
-        );
+        const client = new OpenAI({
+          apiKey: this.env.OPENAI_API_KEY,          
+        });
 
-        const result = await this.env.AI.run(
-          "@cf/meta/llama-4-scout-17b-16e-instruct",
-          {
+        console.log("[Step 3/7] Calling OpenAI with structured outputs...");
+
+        let response;
+        try {
+          response = await client.chat.completions.parse({
+            model: "gpt-5-mini",
             messages: [{ role: "user", content: prompt }],
-            response_format: {
-              type: "json_object",
-              json_schema: ModificationObjectSchema.shape,
-            },
-          }
-        );
+            response_format: zodResponseFormat(
+              ModificationObjectSchema,
+              "modification"
+            ),
+          });
+        } catch (err) {
+          console.error("[Step 3/7] OpenAI API error:", err);
+          throw err;
+        }
 
-        return ModificationObjectSchema.parse(result.response);
+        const parsed = response.choices[0]?.message?.parsed;
+        if (!parsed) {
+          throw new Error("Failed to parse structured response from OpenAI");
+        }
+
+        console.log(
+          "[Step 3/7] Parsed response:",
+          JSON.stringify(parsed).substring(0, 200)
+        );
+        return parsed;
       }
     );
     console.log(
