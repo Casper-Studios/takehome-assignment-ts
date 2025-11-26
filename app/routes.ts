@@ -7,7 +7,14 @@ import {
 } from "@react-router/dev/routes";
 
 export default [
-  index("routes/home.tsx"),
+  index("routes/_index.tsx"),
+
+  // Dashboard Routes
+  ...prefix("dashboard", [
+    layout("routes/dashboard/_layout.tsx", [
+      route("/", "routes/dashboard/_index.tsx"),
+    ]),
+  ]),
 
   // API Routes
   route("/api/trpc/*", "routes/api/trpc.$.ts"),
@@ -17,14 +24,4 @@ export default [
   // Authentication Routes
   route("/login", "routes/authentication/login.tsx"),
   route("/sign-up", "routes/authentication/sign-up.tsx"),
-
-  // Admin Routes
-  ...prefix("admin", [
-    layout("routes/admin/_layout.tsx", [
-      route("/", "routes/admin/_index.tsx"),
-      route("/users", "routes/admin/users.tsx"),
-      route("/kitchen-sink", "routes/admin/kitchen-sink.tsx"),
-      route("/recipes", "routes/admin/recipes.tsx"),
-    ]),
-  ]),
 ] satisfies RouteConfig;

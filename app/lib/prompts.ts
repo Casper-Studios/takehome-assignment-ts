@@ -12,7 +12,7 @@ When a user shares their experience modifying a recipe, you need to:
 2. Understand why they made those changes
 3. Convert their modifications into structured edit operations
 
-You must output valid JSON that matches the ModificationObject schema.
+You must output valid JSON that matches the ModificationObject schema. Output ONLY raw JSON - no markdown code blocks, no backticks, no explanatory text.
 
 Categories:
 - "ingredient_substitution": Replacing one ingredient with another
@@ -59,7 +59,8 @@ Output a JSON object with this structure:
 }
 
 Focus on concrete changes the user actually made, not general suggestions.
-Output only valid JSON, no markdown or other formatting.`;
+
+IMPORTANT: Output ONLY the raw JSON object. Do NOT wrap the response in markdown code blocks (no \`\`\`json). Do NOT include any text before or after the JSON. Start your response with { and end with }.`;
 }
 
 /**
@@ -163,5 +164,6 @@ Instructions: ${JSON.stringify(recipe.instructions, null, 2)}
 User Review: "${reviewText}"
 
 Extract the recipe modifications from this review. The user has made changes to improve the recipe.
-Output only valid JSON, no markdown or other formatting.`;
+
+IMPORTANT: Output ONLY the raw JSON object. Do NOT wrap the response in markdown code blocks (no \`\`\`json). Do NOT include any text before or after the JSON. Start your response with { and end with }.`;
 }

@@ -150,46 +150,14 @@ export class PipelineWorkflow extends WorkflowEntrypoint<
           "@cf/meta/llama-4-scout-17b-16e-instruct",
           {
             messages: [{ role: "user", content: prompt }],
+            response_format: {
+              type: "json_object",
+              json_schema: ModificationObjectSchema.shape,
+            },
           }
         );
 
-        // Handle different response formats from AI
-        const responseText =
-          typeof result === "string"
-            ? result
-            : (result as { response?: string }).response ||
-              JSON.stringify(result);
-
-        console.log(
-          "[Step 3/7] AI raw response:",
-          responseText.substring(0, 500)
-        );
-
-        // Try to extract JSON from the response (AI might wrap it in markdown)
-        let jsonStr = responseText;
-        const jsonMatch = responseText.match(/```(?:json)?\s*([\s\S]*?)```/);
-        if (jsonMatch) {
-          jsonStr = jsonMatch[1].trim();
-          console.log("[Step 3/7] Extracted JSON from markdown code block");
-        }
-
-        // Parse and validate
-        let parsed;
-        try {
-          parsed = JSON.parse(jsonStr);
-        } catch (parseError) {
-          console.error(
-            "[Step 3/7] JSON parse failed. Raw response:",
-            responseText
-          );
-          throw new Error(`Failed to parse AI response as JSON: ${parseError}`);
-        }
-
-        console.log(
-          "[Step 3/7] Parsed JSON:",
-          JSON.stringify(parsed).substring(0, 200)
-        );
-        return ModificationObjectSchema.parse(parsed);
+        return ModificationObjectSchema.parse(result.response);
       }
     );
     console.log(
