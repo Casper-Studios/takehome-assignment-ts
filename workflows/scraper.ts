@@ -50,21 +50,18 @@ export class ScraperWorkflow extends WorkflowEntrypoint<
   Env,
   ScraperWorkflowPayload
 > {
-  async run(
-    event: WorkflowEvent<ScraperWorkflowPayload>,
-    step: WorkflowStep
-  ) {
+  async run(event: WorkflowEvent<ScraperWorkflowPayload>, step: WorkflowStep) {
     const { url } = event.payload;
     console.log("ScraperWorkflow started", { url });
 
     // Step 1: Fetch page via Browser Rendering API
     const pageData = await step.do("fetch-page", async () => {
       const response = await fetch(
-        `https://api.cloudflare.com/client/v4/accounts/${this.env.CF_ACCOUNT_ID}/browser-rendering/scrape`,
+        `https://api.cloudflare.com/client/v4/accounts/${this.env.CLOUDFLARE_ACCOUNT_ID}/browser-rendering/scrape`,
         {
           method: "POST",
           headers: {
-            Authorization: `Bearer ${this.env.CF_API_TOKEN}`,
+            Authorization: `Bearer ${this.env.CLOUDFLARE_API_TOKEN}`,
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
