@@ -4,6 +4,7 @@ import { z } from "zod/v4";
 import { eq } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { adminRouter } from "./routes/admin";
+import { workflowsRouter } from "./routes/workflows";
 
 const userRouter = createTRPCRouter({
   getUsers: publicProcedure.query(async ({ ctx }) => {
@@ -40,6 +41,7 @@ const userRouter = createTRPCRouter({
 export const appRouter = createTRPCRouter({
   user: userRouter,
   admin: adminRouter,
+  workflows: workflowsRouter,
 });
 
 export type AppRouter = typeof appRouter;

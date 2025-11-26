@@ -109,6 +109,16 @@ function createWranglerJson(
         name: `${projectName}-example-workflow`,
         class_name: "ExampleWorkflow",
       },
+      {
+        binding: "SCRAPER_WORKFLOW",
+        name: `${projectName}-scraper-workflow`,
+        class_name: "ScraperWorkflow",
+      },
+      {
+        binding: "PIPELINE_WORKFLOW",
+        name: `${projectName}-pipeline-workflow`,
+        class_name: "PipelineWorkflow",
+      },
     ],
     ai: {
       binding: "AI",

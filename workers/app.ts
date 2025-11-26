@@ -22,6 +22,8 @@ const requestHandler = createRequestHandler(
 );
 
 export { ExampleWorkflow } from "../workflows/example";
+export { ScraperWorkflow } from "../workflows/scraper";
+export { PipelineWorkflow } from "../workflows/pipeline";
 
 export default {
   async fetch(request, env, ctx) {

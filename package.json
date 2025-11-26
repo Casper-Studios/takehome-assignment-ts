@@ -1,5 +1,5 @@
 {
-  "name": "{{projectName}}",
+  "name": "takehome-assignment-ts",
   "private": true,
   "type": "module",
   "scripts": {
@@ -14,8 +14,8 @@
     "auth:generate": "bunx --bun @better-auth/cli generate --config auth.config.ts",
     "db:studio": "drizzle-kit studio",
     "db:generate": "drizzle-kit generate",
-    "db:migrate:local": "wrangler d1 migrations apply {{dbName}} --local",
-    "db:migrate:remote": "wrangler d1 migrations apply {{dbName}} --remote",
+    "db:migrate:local": "wrangler d1 migrations apply takehome-assignment-ts-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply takehome-assignment-ts-db --remote",
     "setup": "bun run scripts/first-time-setup.ts"
   },
   "dependencies": {
