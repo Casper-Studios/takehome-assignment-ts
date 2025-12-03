@@ -1,8 +1,10 @@
-# Welcome to React Router!
+# Casper Takehome Assessment
 
-A modern, production-ready template for building full-stack React applications using React Router.
+[Google Doc](https://docs.google.com/document/d/1Yb0S9QSm5RrmgfqJv0nJxESC2tGGCyE---NIA9NF5OA/edit?tab=t.0)
 
-## Features
+Automatically enhances recipes by analyzing and applying community-tested modifications from AllRecipes.com. Uses LLM processing to extract meaningful recipe tweaks and apply them with full citation tracking.
+
+## Techstack
 
 - 🚀 Server-side rendering
 - ⚡️ Hot Module Replacement (HMR)
@@ -22,7 +24,7 @@ A modern, production-ready template for building full-stack React applications u
 Install the dependencies:
 
 ```bash
-npm install
+bun install
 ```
 
 ### Development
@@ -30,7 +32,7 @@ npm install
 Start the development server with HMR:
 
 ```bash
-npm run dev
+bun run dev
 ```
 
 Your application will be available at `http://localhost:5173`.
@@ -51,42 +53,13 @@ wrangler secret put BETTER_AUTH_SECRET
 
 The authentication API is available at `/api/auth/*`.
 
-## Previewing the Production Build
 
-Preview the production build locally:
-
-```bash
-npm run preview
-```
-
-## Building for Production
+## Building and Deploy to Cloudflare
 
 Create a production build:
 
 ```bash
-npm run build
-```
-
-## Deployment
-
-Deployment is done using the Wrangler CLI.
-
-To build and deploy directly to production:
-
-```sh
-npm run deploy
-```
-
-To deploy a preview URL:
-
-```sh
-npx wrangler versions upload
-```
-
-You can then promote a version to production after verification or roll it out progressively.
-
-```sh
-npx wrangler versions deploy
+bun run deploy
 ```
 
 ## Styling
@@ -96,3 +69,8 @@ This template comes with [Tailwind CSS](https://tailwindcss.com/) already config
 ---
 
 Built with ❤️ using React Router.
+
+
+---
+
+## 
