@@ -29,13 +29,13 @@ interface ScraperJob {
   error?: string;
 }
 
-function ScraperJobRow({ 
-  job, 
-  onUrlChange, 
+function ScraperJobRow({
+  job,
+  onUrlChange,
   onRemove,
   canRemove,
-}: { 
-  job: ScraperJob; 
+}: {
+  job: ScraperJob;
   onUrlChange: (url: string) => void;
   onRemove: () => void;
   canRemove: boolean;
@@ -66,7 +66,7 @@ function ScraperJobRow({
           </Button>
         )}
       </div>
-      
+
       {job.instanceId && (
         <div className="text-xs space-y-1 pt-2 border-t">
           <div className="flex items-center gap-2">
@@ -157,7 +157,7 @@ export default function RecipesWorkflowPage() {
   const startAllJobs = async () => {
     setIsStartingAll(true);
     const jobsToStart = scraperJobs.filter((job) => job.url && job.status === "idle");
-    
+
     // Start all jobs simultaneously
     const results = await Promise.allSettled(
       jobsToStart.map(async (job) => {
@@ -198,47 +198,6 @@ export default function RecipesWorkflowPage() {
       </div>
 
       <Separator />
-
-      {/* Instructions */}
-      <Card>
-        <CardHeader>
-          <CardTitle>How to Use</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4 text-sm">
-          <ol className="list-decimal list-inside space-y-2">
-            <li>
-              Make sure you&apos;re running in preview mode:{" "}
-              <code className="bg-muted px-1 rounded">bun run preview</code>
-            </li>
-            <li>
-              Add the following to your <code className="bg-muted px-1 rounded">.dev.vars</code> file:
-              <pre className="mt-1 p-2 bg-muted rounded text-xs">
-                CLOUDFLARE_API_TOKEN=your_api_token{"\n"}
-                CLOUDFLARE_ACCOUNT_ID=your_account_id
-              </pre>
-            </li>
-            <li>
-              Update the worker secrets for production:
-              <pre className="mt-1 p-2 bg-muted rounded text-xs">
-                wrangler secret put CLOUDFLARE_API_TOKEN{"\n"}
-                wrangler secret put CLOUDFLARE_ACCOUNT_ID
-              </pre>
-            </li>
-            <li>Enter an AllRecipes URL and click &quot;Start Scraper Workflow&quot;</li>
-            <li>Wait for the scraper to complete and copy the Recipe ID</li>
-            <li>
-              Paste the Recipe ID and click &quot;Start Pipeline Workflow&quot;
-            </li>
-            <li>
-              The pipeline will extract modifications from reviews and create
-              an enhanced recipe
-            </li>
-          </ol>
-        </CardContent>
-      </Card>
-
-      <Separator />
-
 
       {/* Scraper Workflow */}
       <Card>

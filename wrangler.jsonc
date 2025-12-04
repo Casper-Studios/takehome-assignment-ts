@@ -1,6 +1,6 @@
 // Secrets to be set via 'wrangler secret put BETTER_AUTH_SECRET'
 {
-  "name": "takehome-assignment-ts",
+  "name": "takehome-assignment-ts-new-name",
   "main": "workers/app.ts",
   "compatibility_date": "2025-03-25",
   "compatibility_flags": [

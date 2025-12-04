@@ -534,12 +534,7 @@ async function main() {
       "\n\x1b[36m🚀 Step 6: Build and Deploy Worker (Optional)\x1b[0m"
     );
 
-    const shouldDeploy = await confirm({
-      message: "Build and deploy the worker to Cloudflare now?",
-      initialValue: false,
-    });
-
-    if (shouldDeploy) {
+    if (false) {
       // Build the application
       const buildSpinner = spinner();
       buildSpinner.start("Building application...");
